@@ -7,6 +7,12 @@ CFOREX is the only merchant. Checkout creates one internal payment intent and on
 
 Select a production provider only after confirming company jurisdiction, customer countries, compliance requirements, supported currencies, chargeback/refund handling, and operating costs.
 
+## CFOREX payment direction
+
+Preserve the intended direct-payment direction for the first-party store: evaluate native USDT payment flows on TRON (TRC20) and BNB Smart Chain (BEP20) first. Treat ERC20 as a separately reviewed network, not an automatic launch dependency. Do not introduce a mandatory hosted checkout aggregator such as NOWPayments as an architectural dependency.
+
+The payment engine must still be provider/network-neutral. Network-specific address generation, transaction monitoring, confirmation policy, reorganization handling, and refund instructions belong in isolated adapters. Never place seed phrases or wallet private keys on a shared web host. Prefer watch-only/public derivation material where safely supported and keep any signing/custody process isolated from the public application. Record transaction hash, network, token contract, destination, amount, confirmations, and a unique chain-event identity. A deposit is not paid until the configured confirmation policy is satisfied and the chain event has been idempotently processed.
+
 ## Lifecycle
 1. Recalculate products, discounts, tax basis, and totals server-side.
 2. Create order and payment intent in a database transaction.
